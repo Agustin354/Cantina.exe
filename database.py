@@ -1,6 +1,6 @@
 import sqlite3
 import os
-from config import DB_PATH, REPORTS_DIR, DENOMINACIONES_INICIALES, PRODUCTOS_INICIALES, VALOR_FICHA, calcular_rango
+from config import DB_PATH, REPORTS_MANUALES, REPORTS_SEMANALES, REPORTS_MENSUALES, DENOMINACIONES_INICIALES, PRODUCTOS_INICIALES, VALOR_FICHA, calcular_rango
 
 _conn: sqlite3.Connection | None = None
 
@@ -18,7 +18,8 @@ def get_conn() -> sqlite3.Connection:
 
 def init_db():
     """Crea tablas e inserta datos iniciales si la BD está vacía."""
-    os.makedirs(REPORTS_DIR, exist_ok=True)
+    for carpeta in (REPORTS_MANUALES, REPORTS_SEMANALES, REPORTS_MENSUALES):
+        os.makedirs(carpeta, exist_ok=True)
     conn = get_conn()
     cur  = conn.cursor()
 

@@ -29,7 +29,7 @@ class VentasFrame(ctk.CTkFrame):
     """Panel principal de ventas."""
 
     def __init__(self, master, usuario: str, on_logout):
-        super().__init__(master, fg_color="#F1F5F9")
+        super().__init__(master, fg_color="transparent")
         self._usuario   = usuario
         self._on_logout = on_logout
         self._carrito: list[dict] = []
@@ -93,22 +93,31 @@ class VentasFrame(ctk.CTkFrame):
         )
         btn_gestion.grid(row=0, column=4, padx=6)
 
+        self._btn_modo = ctk.CTkButton(
+            bar, text="Modo Oscuro",
+            command=self._toggle_modo,
+            fg_color="#374151", hover_color="#4B5563",
+            height=32, width=110,
+            font=ctk.CTkFont(size=12),
+        )
+        self._btn_modo.grid(row=0, column=5, padx=6)
+
         ctk.CTkButton(
             bar, text="Salir",
             command=self._on_logout,
             fg_color=COLOR_DANGER, hover_color="#B91C1C",
             height=32, width=70,
             font=ctk.CTkFont(size=12),
-        ).grid(row=0, column=5, padx=(6, 16))
+        ).grid(row=0, column=6, padx=(6, 16))
 
     def _build_productos_panel(self):
-        panel = ctk.CTkFrame(self, fg_color="#F1F5F9")
+        panel = ctk.CTkFrame(self, fg_color="transparent")
         panel.grid(row=1, column=0, sticky="nsew", padx=8, pady=8)
         panel.grid_rowconfigure(1, weight=1)
         panel.grid_columnconfigure(0, weight=1)
 
         # Filtros
-        filtros = ctk.CTkFrame(panel, fg_color="#F1F5F9")
+        filtros = ctk.CTkFrame(panel, fg_color="transparent")
         filtros.grid(row=0, column=0, sticky="ew", pady=(0, 6))
 
         self._filtro_var = ctk.StringVar(value="todos")
@@ -124,12 +133,12 @@ class VentasFrame(ctk.CTkFrame):
 
         # Grid de productos (scroll)
         self._scroll_productos = ctk.CTkScrollableFrame(
-            panel, fg_color="#F1F5F9", label_text=""
+            panel, fg_color="transparent", label_text=""
         )
         self._scroll_productos.grid(row=1, column=0, sticky="nsew")
 
     def _build_carrito_panel(self):
-        panel = ctk.CTkFrame(self, fg_color="#FFFFFF", width=300, corner_radius=10)
+        panel = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#1E1E2E"), width=300, corner_radius=10)
         panel.grid(row=1, column=1, sticky="nsew", padx=(0, 8), pady=8)
         panel.grid_propagate(False)
         panel.grid_rowconfigure(1, weight=1)
@@ -138,7 +147,7 @@ class VentasFrame(ctk.CTkFrame):
         ctk.CTkLabel(
             panel, text="Carrito",
             font=ctk.CTkFont(size=15, weight="bold"),
-            text_color="#1E293B",
+            text_color=("#1E293B", "#F1F5F9"),
         ).grid(row=0, column=0, pady=(12, 4))
 
         self._scroll_carrito = ctk.CTkScrollableFrame(
@@ -147,13 +156,13 @@ class VentasFrame(ctk.CTkFrame):
         self._scroll_carrito.grid(row=1, column=0, sticky="nsew", padx=8)
 
         # Total
-        total_frame = ctk.CTkFrame(panel, fg_color="#F1F5F9", corner_radius=8)
+        total_frame = ctk.CTkFrame(panel, fg_color=("#F1F5F9", "#2B2B3B"), corner_radius=8)
         total_frame.grid(row=2, column=0, sticky="ew", padx=8, pady=6)
         total_frame.grid_columnconfigure(1, weight=1)
 
         ctk.CTkLabel(total_frame, text="Total fichas:",
                      font=ctk.CTkFont(size=13, weight="bold"),
-                     text_color="#374151").grid(row=0, column=0, padx=8, pady=4)
+                     text_color=("#374151", "#E2E8F0")).grid(row=0, column=0, padx=8, pady=4)
         self._total_fichas_label = ctk.CTkLabel(
             total_frame, text="0",
             font=ctk.CTkFont(size=18, weight="bold"),
@@ -212,8 +221,8 @@ class VentasFrame(ctk.CTkFrame):
 
         card = ctk.CTkFrame(
             self._scroll_productos,
-            fg_color="#FFFFFF", corner_radius=10,
-            border_width=2, border_color="#E2E8F0",
+            fg_color=("#FFFFFF", "#1E1E2E"), corner_radius=10,
+            border_width=2, border_color=("#E2E8F0", "#374151"),
         )
         card.grid(row=fila, column=col, padx=5, pady=5, sticky="nsew")
         card.grid_columnconfigure(0, weight=1)
@@ -226,7 +235,7 @@ class VentasFrame(ctk.CTkFrame):
         ctk.CTkLabel(
             card, text=prod["nombre"],
             font=ctk.CTkFont(size=12, weight="bold"),
-            text_color="#1E293B",
+            text_color=("#1E293B", "#F1F5F9"),
             wraplength=130,
         ).grid(row=1, column=0, padx=8, pady=(6, 2))
 
@@ -234,7 +243,7 @@ class VentasFrame(ctk.CTkFrame):
             card,
             text=f"{prod['precio']} fichas\n{prod['precio_guaranies']:,} Gs.",
             font=ctk.CTkFont(size=11),
-            text_color="#374151",
+            text_color=("#374151", "#E2E8F0"),
         ).grid(row=2, column=0, pady=2)
 
         ctk.CTkLabel(
@@ -282,14 +291,14 @@ class VentasFrame(ctk.CTkFrame):
         total_fichas = 0
         for i, item in enumerate(self._carrito):
             total_fichas += item["subtotal_fichas"]
-            fila = ctk.CTkFrame(self._scroll_carrito, fg_color="#F8FAFC", corner_radius=6)
+            fila = ctk.CTkFrame(self._scroll_carrito, fg_color=("#F8FAFC", "#2B2B3B"), corner_radius=6)
             fila.grid(row=i, column=0, sticky="ew", pady=2)
             fila.grid_columnconfigure(1, weight=1)
 
             ctk.CTkLabel(
                 fila, text=item["nombre"],
                 font=ctk.CTkFont(size=11),
-                text_color="#1E293B",
+                text_color=("#1E293B", "#F1F5F9"),
                 anchor="w", wraplength=140,
             ).grid(row=0, column=0, columnspan=3, padx=6, sticky="w")
 
@@ -301,8 +310,8 @@ class VentasFrame(ctk.CTkFrame):
 
             ctk.CTkLabel(
                 fila,
-                text=f"{item['cantidad']} x {item['precio_fichas']} = {item['subtotal_fichas']}f",
-                font=ctk.CTkFont(size=10), text_color="#475569",
+                text=f"Cant: {item['cantidad']}",
+                font=ctk.CTkFont(size=10), text_color=("#475569", "#CBD5E1"),
             ).grid(row=1, column=1, pady=2)
 
             ctk.CTkButton(fila, text="+", width=24, height=24,
@@ -363,6 +372,12 @@ class VentasFrame(ctk.CTkFrame):
     # BALANCE
     # ═══════════════════════════════════════════════════════════
 
+    def _toggle_modo(self):
+        actual = ctk.get_appearance_mode()
+        nuevo = "Dark" if actual == "Light" else "Light"
+        ctk.set_appearance_mode(nuevo)
+        self._btn_modo.configure(text="Modo Claro" if nuevo == "Dark" else "Modo Oscuro")
+
     def _actualizar_balance(self):
         try:
             b = calcular_balance()
@@ -384,7 +399,7 @@ class VentasFrame(ctk.CTkFrame):
 
         ctk.CTkLabel(win, text="Emitir Fichas",
                      font=ctk.CTkFont(size=18, weight="bold"),
-                     text_color="#1E293B").pack(pady=(16, 8))
+                     text_color=("#1E293B", "#F1F5F9")).pack(pady=(16, 8))
 
         denom_activas = listar_activas()
         entradas: dict[int, ctk.CTkEntry] = {}
@@ -393,7 +408,7 @@ class VentasFrame(ctk.CTkFrame):
         scroll.pack(fill="both", expand=True, padx=16, pady=4)
 
         for denom in denom_activas:
-            fila = ctk.CTkFrame(scroll, fg_color="#FFFFFF", corner_radius=8)
+            fila = ctk.CTkFrame(scroll, fg_color=("#FFFFFF", "#1E1E2E"), corner_radius=8)
             fila.pack(fill="x", pady=4, padx=4)
             fila.grid_columnconfigure(1, weight=1)
 
@@ -402,7 +417,7 @@ class VentasFrame(ctk.CTkFrame):
             indicador.grid(row=0, column=0, padx=(8, 12), pady=6)
 
             ctk.CTkLabel(fila, text=f"{denom['nombre']}  ({denom['valor_gs']:,} Gs.)",
-                         font=ctk.CTkFont(size=13), text_color="#1E293B",
+                         font=ctk.CTkFont(size=13), text_color=("#1E293B", "#F1F5F9"),
                          anchor="w").grid(row=0, column=1, sticky="w")
 
             entry = ctk.CTkEntry(fila, placeholder_text="0",
@@ -484,7 +499,7 @@ class VentasFrame(ctk.CTkFrame):
         anchos  = [180, 90, 60, 70, 70, 200]
         for col, (h, w) in enumerate(zip(headers, anchos)):
             lbl = ctk.CTkLabel(scroll, text=h, font=ctk.CTkFont(size=12, weight="bold"),
-                               width=w, text_color="#374151")
+                               width=w, text_color=("#374151", "#E2E8F0"))
             lbl.grid(row=0, column=col, padx=4, pady=4)
 
         todos = obtener_todos_productos()
@@ -586,13 +601,13 @@ class VentasFrame(ctk.CTkFrame):
         entries = {}
         for i, (lbl, key) in enumerate(campos):
             ctk.CTkLabel(form, text=lbl, font=ctk.CTkFont(size=12),
-                         text_color="#374151").grid(row=i, column=0, padx=12, pady=8, sticky="w")
+                         text_color=("#374151", "#E2E8F0")).grid(row=i, column=0, padx=12, pady=8, sticky="w")
             e = ctk.CTkEntry(form, height=36)
             e.grid(row=i, column=1, padx=12, pady=8, sticky="ew")
             entries[key] = e
 
         ctk.CTkLabel(form, text="Categoría:", font=ctk.CTkFont(size=12),
-                     text_color="#374151").grid(row=3, column=0, padx=12, pady=8, sticky="w")
+                     text_color=("#374151", "#E2E8F0")).grid(row=3, column=0, padx=12, pady=8, sticky="w")
         cat_var = ctk.StringVar(value="salado")
         ctk.CTkOptionMenu(form, values=["salado", "dulce", "bebida", "general"],
                           variable=cat_var, height=36).grid(row=3, column=1, padx=12, pady=8, sticky="ew")

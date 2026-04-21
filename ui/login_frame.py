@@ -16,7 +16,7 @@ class LoginFrame(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=1)
 
         # Tarjeta central
-        card = ctk.CTkFrame(self, fg_color="#FFFFFF", corner_radius=16,
+        card = ctk.CTkFrame(self, fg_color=("#FFFFFF", "#1E1E2E"), corner_radius=16,
                             width=380, height=420)
         card.grid(row=1, column=0, padx=20, pady=20)
         card.grid_propagate(False)
@@ -27,7 +27,7 @@ class LoginFrame(ctk.CTkFrame):
         ctk.CTkLabel(
             card, text=APP_TITLE,
             font=ctk.CTkFont(size=32, weight="bold"),
-            text_color="#1E293B",
+            text_color=("#1E293B", "#F1F5F9"),
         ).grid(row=0, column=0, pady=(30, 4))
 
         ctk.CTkLabel(
@@ -38,7 +38,7 @@ class LoginFrame(ctk.CTkFrame):
 
         # Usuario
         ctk.CTkLabel(card, text="Usuario", font=ctk.CTkFont(size=13, weight="bold"),
-                     text_color="#374151", anchor="w").grid(
+                     text_color=("#374151", "#E2E8F0"), anchor="w").grid(
             row=2, column=0, padx=40, sticky="w"
         )
         self._usuario_var = ctk.StringVar(value="Ventas")
@@ -46,10 +46,10 @@ class LoginFrame(ctk.CTkFrame):
             card,
             values=list(USUARIOS.keys()),
             variable=self._usuario_var,
-            fg_color="#F1F5F9",
+            fg_color=("#F1F5F9", "#2B2B3B"),
             button_color=COLOR_PRIMARY,
             button_hover_color="#1D4ED8",
-            text_color="#0F172A",
+            text_color=("#0F172A", "#F1F5F9"),
             font=ctk.CTkFont(size=13),
             height=40,
         )
@@ -57,14 +57,14 @@ class LoginFrame(ctk.CTkFrame):
 
         # Contraseña
         ctk.CTkLabel(card, text="Contrasena", font=ctk.CTkFont(size=13, weight="bold"),
-                     text_color="#374151", anchor="w").grid(
+                     text_color=("#374151", "#E2E8F0"), anchor="w").grid(
             row=4, column=0, padx=40, sticky="w"
         )
         self._pass_entry = ctk.CTkEntry(
             card, placeholder_text="Contrasena",
             show="*", height=40,
-            fg_color="#F1F5F9", border_color="#CBD5E1",
-            text_color="#0F172A",
+            fg_color=("#F1F5F9", "#2B2B3B"), border_color=("#CBD5E1", "#475569"),
+            text_color=("#0F172A", "#F1F5F9"),
             font=ctk.CTkFont(size=13),
         )
         self._pass_entry.grid(row=5, column=0, padx=40, pady=(4, 8), sticky="ew")

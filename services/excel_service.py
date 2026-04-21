@@ -4,7 +4,7 @@ from datetime import datetime
 from openpyxl import Workbook
 from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-from config import REPORTS_DIR, VALOR_FICHA
+from config import REPORTS_MANUALES, REPORTS_SEMANALES, REPORTS_MENSUALES, VALOR_FICHA
 from repositories import ficha_repo, venta_repo
 
 logger = logging.getLogger(__name__)
@@ -256,10 +256,14 @@ def _hoja_ventas_producto(wb, color: str,
 def generar_excel(tipo: str = "manual",
                   fecha_inicio: str | None = None,
                   fecha_fin: str | None = None) -> str:
-    os.makedirs(REPORTS_DIR, exist_ok=True)
+    subcarpeta = {
+        "semanal": REPORTS_SEMANALES,
+        "mensual": REPORTS_MENSUALES,
+    }.get(tipo, REPORTS_MANUALES)
+    os.makedirs(subcarpeta, exist_ok=True)
 
     nombre, titulo, color = _info_reporte(tipo, fecha_inicio, fecha_fin)
-    ruta = os.path.join(REPORTS_DIR, nombre)
+    ruta = os.path.join(subcarpeta, nombre)
 
     wb = Workbook()
     wb.remove(wb.active)

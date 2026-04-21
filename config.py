@@ -14,13 +14,18 @@ if getattr(sys, "frozen", False):
 else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DB_PATH     = os.path.join(BASE_DIR, "cantina.db")
-REPORTS_DIR = os.path.join(BASE_DIR, "reportes")
+DB_PATH = os.path.join(BASE_DIR, "cantina.db")
+
+_docs        = os.path.join(os.path.expanduser("~"), "Documents")
+REPORTS_DIR       = os.path.join(_docs, "reportes")
+REPORTS_MANUALES  = os.path.join(_docs, "reportes", "manuales")
+REPORTS_SEMANALES = os.path.join(_docs, "reportes", "semanales")
+REPORTS_MENSUALES = os.path.join(_docs, "reportes", "mensuales")
 
 # ── Sistema de fichas ───────────────────────────────────────────
 VALOR_FICHA      = 500
 DENOMINACIONES   = [
-    1000,  2000,  3000,  4000,  5000,
+   500, 1000,  2000,  3000,  4000,  5000,
     6000,  7000,  8000,  9000, 10000,
    11000, 12000, 13000, 14000, 15000,
    16000, 17000, 18000, 19000, 20000,
@@ -42,12 +47,13 @@ def calcular_rango(precio_guaranies: int) -> str:
 
 # ── Usuarios y roles ────────────────────────────────────────────
 USUARIOS = {
-    "Ventas":     {"password": "Ventas",     "role": "ventas"},
-    "Produccion": {"password": "Produccion", "role": "produccion"},
+    "Ventas":     {"password": "123456",     "role": "ventas"},
+    "Produccion": {"password": "123456", "role": "produccion"},
 }
 
 # ── Denominaciones de fichas iniciales ──────────────────────────
 DENOMINACIONES_INICIALES = [
+    {"nombre": "Ficha 0",  "valor_gs":   500, "color": "#6C7374"},
     {"nombre": "Ficha 1",  "valor_gs":  1000, "color": "#95A5A6"},
     {"nombre": "Ficha 2",  "valor_gs":  2000, "color": "#7F8C8D"},
     {"nombre": "Ficha 3",  "valor_gs":  3000, "color": "#2ECC71"},
