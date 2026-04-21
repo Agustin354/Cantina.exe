@@ -18,10 +18,10 @@ from repositories.venta_repo import guardar_venta
 
 
 CATEGORIA_COLORES = {
-    "salado":  "#F97316",
-    "dulce":   "#EC4899",
-    "bebida":  "#06B6D4",
-    "general": "#6366F1",
+    "salado":  "#8C7560",   # taupe cálido
+    "dulce":   "#9B8B9C",   # malva suave
+    "bebida":  "#5F7A8B",   # azul-acero muted
+    "general": "#78909C",   # gris azulado
 }
 
 
@@ -78,7 +78,7 @@ class VentasFrame(ctk.CTkFrame):
         btn_fichas = ctk.CTkButton(
             bar, text="Emitir Fichas",
             command=self._abrir_emisor,
-            fg_color="#1D4ED8", hover_color="#1E40AF",
+            fg_color=COLOR_PRIMARY, hover_color="#334155",
             height=32, width=110,
             font=ctk.CTkFont(size=12),
         )
@@ -151,7 +151,7 @@ class VentasFrame(ctk.CTkFrame):
         ).grid(row=0, column=0, pady=(12, 4))
 
         self._scroll_carrito = ctk.CTkScrollableFrame(
-            panel, fg_color="#FFFFFF", label_text=""
+            panel, fg_color=("#FFFFFF", "#1E1E2E"), label_text=""
         )
         self._scroll_carrito.grid(row=1, column=0, sticky="nsew", padx=8)
 
@@ -256,7 +256,7 @@ class VentasFrame(ctk.CTkFrame):
             ctk.CTkButton(
                 card, text="+ Agregar",
                 command=lambda p=prod: self._agregar_al_carrito(p),
-                fg_color=COLOR_PRIMARY, hover_color="#1D4ED8",
+                fg_color=COLOR_PRIMARY, hover_color="#334155",
                 height=30, font=ctk.CTkFont(size=11),
             ).grid(row=4, column=0, padx=8, pady=(4, 8), sticky="ew")
         else:
@@ -404,7 +404,7 @@ class VentasFrame(ctk.CTkFrame):
         denom_activas = listar_activas()
         entradas: dict[int, ctk.CTkEntry] = {}
 
-        scroll = ctk.CTkScrollableFrame(win, fg_color="#F8FAFC")
+        scroll = ctk.CTkScrollableFrame(win, fg_color=("#F8FAFC", "#1E1E2E"))
         scroll.pack(fill="both", expand=True, padx=16, pady=4)
 
         for denom in denom_activas:
@@ -465,7 +465,7 @@ class VentasFrame(ctk.CTkFrame):
 
         ctk.CTkButton(win, text="Confirmar Emisión",
                       command=_emitir,
-                      fg_color=COLOR_PRIMARY, hover_color="#1D4ED8",
+                      fg_color=COLOR_PRIMARY, hover_color="#334155",
                       height=42, font=ctk.CTkFont(size=13, weight="bold"),
                       ).pack(padx=16, pady=(4, 16), fill="x")
 
@@ -492,7 +492,7 @@ class VentasFrame(ctk.CTkFrame):
         self._render_form_agregar(tabs.tab("Agregar Producto"), win)
 
     def _render_tabla_productos(self, parent):
-        scroll = ctk.CTkScrollableFrame(parent, fg_color="#F8FAFC")
+        scroll = ctk.CTkScrollableFrame(parent, fg_color=("#F8FAFC", "#1E1E2E"))
         scroll.pack(fill="both", expand=True, padx=4, pady=4)
 
         headers = ["Nombre", "Precio", "Stock", "Cat.", "Estado", "Acciones"]
@@ -589,7 +589,7 @@ class VentasFrame(ctk.CTkFrame):
             messagebox.showerror("Error", str(e))
 
     def _render_form_agregar(self, parent, win):
-        form = ctk.CTkFrame(parent, fg_color="#FFFFFF", corner_radius=12)
+        form = ctk.CTkFrame(parent, fg_color=("#FFFFFF", "#1E293B"), corner_radius=12)
         form.pack(fill="both", expand=True, padx=20, pady=20)
         form.grid_columnconfigure(1, weight=1)
 
@@ -633,6 +633,6 @@ class VentasFrame(ctk.CTkFrame):
 
         ctk.CTkButton(form, text="Agregar Producto",
                       command=_guardar,
-                      fg_color=COLOR_PRIMARY, hover_color="#1D4ED8",
+                      fg_color=COLOR_PRIMARY, hover_color="#334155",
                       height=40, font=ctk.CTkFont(size=13, weight="bold"),
                       ).grid(row=5, column=0, columnspan=2, padx=12, pady=16, sticky="ew")

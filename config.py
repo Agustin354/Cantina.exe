@@ -104,13 +104,13 @@ PRODUCTOS_INICIALES = [
 ]
 
 # ── Colores UI ──────────────────────────────────────────────────
-COLOR_PRIMARY   = "#2563EB"
-COLOR_SECONDARY = "#1E40AF"
-COLOR_SUCCESS   = "#16A34A"
-COLOR_DANGER    = "#DC2626"
-COLOR_WARNING   = "#D97706"
-COLOR_BG        = "#F1F5F9"
-COLOR_SIDEBAR   = "#1E293B"
+COLOR_PRIMARY   = "#475569"   # slate-600
+COLOR_SECONDARY = "#334155"   # slate-700 (hover)
+COLOR_SUCCESS   = "#3F7D58"   # verde muted
+COLOR_DANGER    = "#A34040"   # rojo muted
+COLOR_WARNING   = "#8B6914"   # ámbar muted
+COLOR_BG        = "#F4F4F5"   # zinc-100
+COLOR_SIDEBAR   = "#18181B"   # zinc-900
 COLOR_CARD      = "#FFFFFF"
-COLOR_TEXT      = "#0F172A"
-COLOR_MUTED     = "#64748B"
+COLOR_TEXT      = "#18181B"   # zinc-900
+COLOR_MUTED     = "#71717A"   # zinc-500

@@ -6,7 +6,7 @@ class LoginFrame(ctk.CTkFrame):
     """Pantalla de inicio de sesión."""
 
     def __init__(self, master, on_login_success):
-        super().__init__(master, fg_color="#1E293B")
+        super().__init__(master, fg_color="#18181B")
         self._on_login_success = on_login_success
         self._build()
 
@@ -48,7 +48,7 @@ class LoginFrame(ctk.CTkFrame):
             variable=self._usuario_var,
             fg_color=("#F1F5F9", "#2B2B3B"),
             button_color=COLOR_PRIMARY,
-            button_hover_color="#1D4ED8",
+            button_hover_color="#334155",
             text_color=("#0F172A", "#F1F5F9"),
             font=ctk.CTkFont(size=13),
             height=40,
@@ -82,7 +82,7 @@ class LoginFrame(ctk.CTkFrame):
             card, text="Ingresar",
             command=self._login,
             fg_color=COLOR_PRIMARY,
-            hover_color="#1D4ED8",
+            hover_color="#334155",
             height=44,
             font=ctk.CTkFont(size=14, weight="bold"),
         ).grid(row=7, column=0, padx=40, pady=(0, 30), sticky="ew")

@@ -1,0 +1,178 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          SISTEMA DE CONTROL DE INSUMOS — PLANTA DE PRODUCCIÓN               ║
+║          Documentación para el dueño / supervisor                            ║
+║          Versión 1.0.0                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ¿QUÉ ES ESTE SISTEMA?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Este programa controla los insumos (materias primas) de la planta de
+producción: harina, jamón, queso, huevos, o cualquier ingrediente que
+se quiera registrar.
+
+El sistema registra automáticamente QUIÉN hizo QUÉ y CUÁNDO sobre
+cada insumo.  Nada se puede borrar del historial.  Es como una cámara
+de seguridad para los ingredientes.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ¿QUIÉN PUEDE USAR EL SISTEMA?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NADIE puede usar el sistema sin usuario y contraseña.
+Solo existen DOS cuentas de acceso:
+
+  Supervisor 1  →  Persona de confianza ubicada en la CANTINA
+  Supervisor 2  →  Persona de confianza ubicada en la SALA DE PRODUCCIÓN
+
+Ambas cuentas tienen exactamente los mismos permisos.
+No existe ningún usuario "normal" ni "empleado" — el sistema está
+diseñado exclusivamente para los dos supervisores.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PRIMERA VEZ: CONFIGURACIÓN INICIAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La primera vez que se ejecuta el programa aparece un asistente en dos pasos:
+
+  PASO 1: Crear la cuenta del Supervisor 1 (cantina)
+    → Se pide: nombre completo, nombre de usuario, contraseña (x2)
+
+  PASO 2: Crear la cuenta del Supervisor 2 (planta)
+    → Se pide: nombre completo, nombre de usuario, contraseña (x2)
+
+⚠  IMPORTANTE: Anotá las contraseñas en un papel y guardalas en un lugar
+   seguro.  El sistema NO tiene opción de "olvidé mi contraseña".
+   Si se pierden ambas contraseñas, hay que reinstalar el sistema.
+
+Este proceso ocurre UNA SOLA VEZ.  Después de configurar, el programa
+siempre pedirá usuario y contraseña al abrirse.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  USO DIARIO: CÓMO OPERAR LOS INSUMOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Una vez dentro del sistema, la pantalla principal muestra tres pestañas:
+"Insumos", "Movimientos" y "Mi Cuenta".
+
+PESTAÑA INSUMOS
+───────────────
+Muestra la lista de todos los insumos con su stock actual.
+
+  Botón [+ Nuevo Insumo]
+    Crea un insumo nuevo.  Se pide nombre, unidad de medida (kg, litros,
+    unidades, etc.), stock inicial y stock mínimo.
+    El stock mínimo es opcional: si se completa, el sistema pondrá en rojo
+    ese insumo cuando quede por debajo de esa cantidad.
+
+  Botón [Cargar]  (color verde)
+    Suma stock al insumo.
+    Ejemplo: llegaron 20 kg de harina → presionar Cargar, poner 20.
+    Se puede escribir el motivo (ej: "Compra del día").
+
+  Botón [Descontar]  (color azul)
+    Resta stock del insumo.
+    Ejemplo: se usaron 3 kg de harina en el turno de la mañana.
+    El sistema no permite descontar más de lo que hay disponible.
+
+  Botón [Ajustar]  (color amarillo)
+    Corrige el stock a un valor exacto.
+    Se usa cuando se hace un conteo físico y el número real no coincide
+    con el que muestra el sistema.
+    Ejemplo: el sistema dice 15 kg pero al contar físicamente hay 12.5 kg.
+
+  Botón [Dar de Baja]  (color rojo)
+    Marca el insumo como inactivo.  Sigue existiendo en el historial
+    pero no aparece en las operaciones diarias.
+    Se puede reactivar después si es necesario.
+
+  Botón [Historial]  (color gris)
+    Muestra todos los movimientos de ese insumo específico: quién cargó,
+    quién descontó, cuándo y por qué.
+
+
+PESTAÑA MOVIMIENTOS
+────────────────────
+Muestra los últimos 100 movimientos de TODOS los insumos juntos.
+Es el registro global de auditoría.
+
+Columnas:
+  Fecha/hora  →  Cuándo ocurrió
+  Tipo        →  CARGA, DESCUENTO, AJUSTE, ALTA, BAJA, REACTIVACION
+  Insumo      →  Qué insumo fue afectado
+  Stock       →  Cómo estaba antes y cómo quedó (ej: 15 → 12.5 kg)
+  Supervisor  →  Quién hizo la operación
+  Motivo      →  Justificación escrita por el supervisor
+
+
+PESTAÑA MI CUENTA
+──────────────────
+Muestra los datos del supervisor que está usando el sistema en ese momento.
+Permite cambiar la contraseña ingresando primero la contraseña actual.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SEGURIDAD: ¿CÓMO SE GUARDAN LAS CONTRASEÑAS?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Las contraseñas NUNCA se guardan en texto legible.
+El sistema las convierte en un código cifrado (hash PBKDF2-SHA256 con salt)
+que es matemáticamente imposible de revertir.
+
+Esto significa:
+  ✓ Si alguien abre el archivo de base de datos, no puede leer las contraseñas.
+  ✓ Ni el desarrollador del sistema puede saber las contraseñas guardadas.
+  ✗ Por esa misma razón, si se pierde la contraseña no se puede recuperar.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DÓNDE SE GUARDAN LOS DATOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Todos los datos se guardan en un único archivo:
+
+    planta.db
+
+Ese archivo está en la misma carpeta que el ejecutable (planta.exe).
+NO requiere internet ni ningún servidor externo.
+
+CÓMO HACER BACKUP:
+  Simplemente copiar el archivo planta.db a un pendrive o carpeta segura.
+  Se recomienda hacerlo una vez por semana.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  RELACIÓN CON EL SISTEMA DE CANTINA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Este sistema (Planta de Producción) y el sistema de Cantina son
+COMPLETAMENTE INDEPENDIENTES.  No comparten base de datos ni usuarios.
+
+  Cantina      →  Ventas, fichas, reportes, estadísticas comerciales.
+  Planta       →  Control de materias primas e insumos de producción.
+
+Cada uno tiene su propio ejecutable (.exe) y su propio archivo de datos.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PARA COMPILAR EL EJECUTABLE (.EXE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Desde la carpeta D:\cantina\planta_produccion\ ejecutar:
+
+    python -m PyInstaller --onefile --windowed --name planta main.py
+
+El .exe resultante estará en la carpeta dist/.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CONTACTO Y SOPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Desarrollado por: Agustín Gonzalez
+Email:            agustingonza210@gmail.com
